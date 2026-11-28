@@ -1,52 +1,109 @@
-# Dynamic Portfolio + Admin Dashboard
+# 💻 Dynamic Personal Portfolio
 
-A beginner-friendly portfolio website and admin panel using HTML, CSS, vanilla JavaScript, Node.js and Express. No database is required; the backend stores data in memory.
+A responsive personal portfolio website with an integrated admin dashboard, built using HTML, CSS, JavaScript, and Node.js. Showcase your profile, skills, projects, and achievements while managing portfolio content dynamically through a graphical interface.
 
-## Run locally
-1. Install Node.js (LTS).
-2. Open this folder in VS Code.
-3. Open terminal and run `npm install`.
-4. Run `npm start`.
-5. Visit http://localhost:3000 (portfolio) and http://localhost:3000/admin.html (admin).
+## Features
 
-## API endpoints
-| Method | Endpoint | Purpose |
+- 👤 Personal profile and About section
+- 💡 Dynamic skills display
+- 🚀 Project showcase
+- 🏆 Achievements section
+- 🔐 Admin login authentication
+- 📊 Admin dashboard for content management
+- 📱 Responsive desktop and mobile design
+
+## Tech Stack
+
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- Node.js
+- Express.js
+- REST API
+- JSON
+- Render (Deployment)
+- GitHub (Version Control)
+
+## Run Locally
+
+1. Clone or download this repository.
+2. Open the project folder in VS Code.
+3. Install Node.js if it is not already installed.
+4. Open the terminal inside the project folder.
+5. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+6. Start the application:
+
+   ```bash
+   npm start
+   ```
+
+7. Open `http://localhost:3000` in your browser.
+8. Access the admin dashboard through the admin route.
+
+## Project Structure
+
+```text
+portfolio-project/
+├── public/
+│   ├── index.html
+│   ├── admin.html
+│   ├── admin.js
+│   ├── app.js
+│   ├── style.css
+│   └── login.html
+├── server.js
+├── package.json
+├── README.md
+└── .gitignore
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/profile` | Read profile |
-| PUT | `/api/profile` | Update profile |
-| GET | `/api/projects` | Read projects |
-| POST | `/api/projects` | Add project |
-| PUT | `/api/projects/:id` | Update project |
-| DELETE | `/api/projects/:id` | Delete project |
-| GET | `/api/skills` | Read skills |
-| POST | `/api/skills` | Add skill |
-| PUT | `/api/skills/:id` | Update skill |
-| DELETE | `/api/skills/:id` | Delete skill |
-| GET | `/api/achievements` | Read achievements |
-| POST | `/api/achievements` | Add achievement |
-| DELETE | `/api/achievements/:id` | Delete achievement |
-
-## Architecture
-The public page and admin page are static frontend files served by Express. Both call the same REST API. The API returns JSON and uses HTTP methods for CRUD operations. The dashboard uses forms to create and edit content. Public-page rendering updates from API data.
-
-## Limitations
-- Data is stored in memory and is reset whenever the server restarts.
-- Admin route is not protected by authentication; do not expose it for production use without adding access control.
-- This is a learning/demo project; add persistent storage, security and deployment configuration for production.
+| GET | `/api/profile` | Retrieve profile information |
+| PUT | `/api/profile` | Update profile information |
+| GET | `/api/skills` | Retrieve skills |
+| POST | `/api/skills` | Add a skill |
+| PUT | `/api/skills/:id` | Update a skill |
+| DELETE | `/api/skills/:id` | Delete a skill |
+| GET | `/api/projects` | Retrieve projects |
+| POST | `/api/projects` | Add a project |
+| PUT | `/api/projects/:id` | Update a project |
+| DELETE | `/api/projects/:id` | Delete a project |
+| GET | `/api/achievements` | Retrieve achievements |
+| POST | `/api/achievements` | Add an achievement |
+| DELETE | `/api/achievements/:id` | Delete an achievement |
 
 ## Deployment
-Deploy as a Node.js service on Render, Railway or a similar platform. Set the start command to `npm start`. On Render, use a Web Service, connect your GitHub repo, set build command `npm install`, start command `npm start`. Keep the server's `PORT` environment variable handling (already included). Because data is in-memory, content resets after service restarts/redeploys.
 
+The application is deployed using [Render](https://render.com/) and the source code is hosted on GitHub.
 
-## Admin authentication
+- **Public Portfolio:** https://pooja-dynamic-portfolio.onrender.com
+- **Admin Dashboard:** Available through the deployed application
+- **Hosting:** Render
+- **Repository:** GitHub
 
-The admin dashboard is protected by a server-side session. Configure these environment variables in your hosting provider (Render → your service → Environment):
+## Data Management
 
-- `ADMIN_USERNAME`: your chosen admin username
-- `ADMIN_PASSWORD`: a long, unique password (do not commit it to GitHub)
-- `SESSION_SECRET`: a long, random secret used to sign sessions (do not commit it to GitHub)
-- `NODE_ENV`: set to `production` on Render
+Portfolio content is managed using in-memory data structures on the backend. The public website and admin dashboard communicate with the same Express application through REST API endpoints.
 
-After deploying, visit `/login.html`. Successful login redirects to `/admin.html`. The dashboard page and all API write operations require an authenticated session; public GET API endpoints remain available to the portfolio. The session cookie is HttpOnly, Secure in production, and SameSite Strict.
+No database is required.
 
-For this small demonstration the default Express in-memory session store is used. It is not suitable for a high-traffic production application and sessions may be lost when the service restarts. The portfolio content itself is also stored in memory and resets on server restart.
+## Future Improvements
+
+- Persistent database integration
+- Enhanced admin authentication
+- Project filtering by technology
+- Image uploads for projects
+- Dark/light theme toggle
+- Improved analytics in the admin dashboard
+
+## Author
+
+Pooja Shenoy
