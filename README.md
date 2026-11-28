@@ -36,3 +36,17 @@ The public page and admin page are static frontend files served by Express. Both
 
 ## Deployment
 Deploy as a Node.js service on Render, Railway or a similar platform. Set the start command to `npm start`. On Render, use a Web Service, connect your GitHub repo, set build command `npm install`, start command `npm start`. Keep the server's `PORT` environment variable handling (already included). Because data is in-memory, content resets after service restarts/redeploys.
+
+
+## Admin authentication
+
+The admin dashboard is protected by a server-side session. Configure these environment variables in your hosting provider (Render → your service → Environment):
+
+- `ADMIN_USERNAME`: your chosen admin username
+- `ADMIN_PASSWORD`: a long, unique password (do not commit it to GitHub)
+- `SESSION_SECRET`: a long, random secret used to sign sessions (do not commit it to GitHub)
+- `NODE_ENV`: set to `production` on Render
+
+After deploying, visit `/login.html`. Successful login redirects to `/admin.html`. The dashboard page and all API write operations require an authenticated session; public GET API endpoints remain available to the portfolio. The session cookie is HttpOnly, Secure in production, and SameSite Strict.
+
+For this small demonstration the default Express in-memory session store is used. It is not suitable for a high-traffic production application and sessions may be lost when the service restarts. The portfolio content itself is also stored in memory and resets on server restart.
